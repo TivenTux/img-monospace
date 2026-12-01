@@ -132,6 +132,48 @@
     schedule();
   });
 
+  // ---- Position (offset / scale) --------------------------------------------
+  const pos = { offX: $('offX'), offY: $('offY'), scale: $('scale') };
+  function syncPosLabels() {
+    $('offXV').textContent = pos.offX.value;
+    $('offYV').textContent = pos.offY.value;
+    $('scaleV').textContent = pos.scale.value + '%';
+  }
+  function updateOffsetRanges() {
+    const W = clampInt(el.w.value, 1, 4000), H = clampInt(el.h.value, 1, 4000);
+    pos.offX.min = -W; pos.offX.max = W;
+    pos.offY.min = -H; pos.offY.max = H;
+    syncPosLabels();
+  }
+  for (const k in pos) pos[k].addEventListener('input', () => { syncPosLabels(); schedule(); });
+  $('resetPos').addEventListener('click', () => {
+    pos.offX.value = 0; pos.offY.value = 0; pos.scale.value = 100;
+    syncPosLabels(); schedule();
+  });
+
+  // Drag preview to pan, wheel to scale.
+  let drag = null;
+  el.preview.addEventListener('pointerdown', (e) => {
+    if (!source) return;
+    el.preview.setPointerCapture(e.pointerId);
+    drag = { x: e.clientX, y: e.clientY, ox: +pos.offX.value, oy: +pos.offY.value };
+  });
+  el.preview.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const px = el.preview.getBoundingClientRect().width / el.preview.width; // screen px per char
+    pos.offX.value = Math.round(drag.ox + (e.clientX - drag.x) / px);
+    pos.offY.value = Math.round(drag.oy + (e.clientY - drag.y) / px);
+    syncPosLabels(); schedule();
+  });
+  ['pointerup', 'pointercancel'].forEach((t) => el.preview.addEventListener(t, () => (drag = null)));
+  el.preview.addEventListener('wheel', (e) => {
+    if (!source) return;
+    e.preventDefault();
+    const v = +pos.scale.value * (e.deltaY < 0 ? 1.05 : 1 / 1.05);
+    pos.scale.value = Math.round(Math.max(+pos.scale.min, Math.min(+pos.scale.max, v)));
+    syncPosLabels(); schedule();
+  }, { passive: false });
+
   [el.invert, el.keepAspect, el.fitMode, el.bg, el.resample, el.dither, el.serpentine, el.footer]
     .forEach((x) => x.addEventListener('input', schedule));
   [el.w, el.h].forEach((x) => x.addEventListener('input', schedule));
@@ -156,6 +198,7 @@
   }
 
   function render() {
+    updateOffsetRanges();
     if (!source) return;
     const W = clampInt(el.w.value, 1, 4000), H = clampInt(el.h.value, 1, 4000);
 
@@ -174,6 +217,11 @@
       dw = source.width * s; dh = source.height * s;
       dx = (W - dw) / 2; dy = (H - dh) / 2;
     }
+    // User scale (around frame center) and offset
+    const us = +pos.scale.value / 100;
+    dx = W / 2 - (W / 2 - dx) * us + +pos.offX.value;
+    dy = H / 2 - (H / 2 - dy) * us + +pos.offY.value;
+    dw *= us; dh *= us;
 
     const nearest = el.resample.value === 'nearest';
     ctx.imageSmoothingEnabled = !nearest;

@@ -99,7 +99,8 @@ button.small { align-self: flex-start; font-size: 12px; padding: 4px 8px; }
   background:
     repeating-conic-gradient(#20252c 0% 25%, #191d23 0% 50%) 0 0 / 16px 16px;
 }
-#preview { image-rendering: pixelated; display: block; }
+#preview { image-rendering: pixelated; display: block; cursor: grab; touch-action: none; }
+#preview:active { cursor: grabbing; }
 .preview-wrap.fit #preview { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; }
 .empty { position: absolute; color: var(--muted); margin: 0; }
 

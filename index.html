@@ -65,6 +65,18 @@
       </fieldset>
 
       <fieldset>
+        <legend>Position</legend>
+        <label>Offset X <output id="offXV">0</output>
+          <input id="offX" type="range" min="-178" max="178" value="0"></label>
+        <label>Offset Y <output id="offYV">0</output>
+          <input id="offY" type="range" min="-178" max="178" value="0"></label>
+        <label>Scale <output id="scaleV">100%</output>
+          <input id="scale" type="range" min="10" max="400" value="100"></label>
+        <p class="note">Tip: you can also drag the preview to move the image and scroll over it to zoom.</p>
+        <button id="resetPos" class="small">Reset position</button>
+      </fieldset>
+
+      <fieldset>
         <legend>Adjust</legend>
         <label>Brightness <output id="brightnessV">0</output>
           <input id="brightness" type="range" min="-100" max="100" value="0"></label>
