@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monospace Image Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Monospace Image Converter</h1>
+    <p class="sub">Image → 9-bit color text for Space Engineers LCDs. Set the LCD to <b>Text and Images</b>, font <b>Monospace</b>, size <b>0.1</b>, padding <b>0</b>.</p>
+  </header>
+
+  <main>
+    <section class="panel controls">
+      <fieldset>
+        <legend>Image</legend>
+        <div id="drop" class="drop" tabindex="0">
+          <span>Drop an image here, click to browse, or paste (Ctrl+V)</span>
+          <input id="file" type="file" accept="image/*" hidden>
+        </div>
+        <div class="row btns">
+          <button data-op="rotl" title="Rotate counter-clockwise">⟲ CCW</button>
+          <button data-op="rotr" title="Rotate clockwise">⟳ CW</button>
+          <button data-op="flipx" title="Flip horizontal">⇋ Flip H</button>
+          <button data-op="flipy" title="Flip vertical">⇵ Flip V</button>
+        </div>
+        <label class="check"><input id="invert" type="checkbox"> Invert colors</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Target surface</legend>
+        <label>Block
+          <select id="block"></select>
+        </label>
+        <label>Surface
+          <select id="surface"></select>
+        </label>
+        <div class="row">
+          <label>Width (chars) <input id="w" type="number" min="1" max="2000" value="178"></label>
+          <label>Height (chars) <input id="h" type="number" min="1" max="2000" value="178"></label>
+        </div>
+        <p id="surfaceNote" class="note"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Fit</legend>
+        <label class="check"><input id="keepAspect" type="checkbox" checked> Keep aspect ratio</label>
+        <div class="row">
+          <label>Mode
+            <select id="fitMode">
+              <option value="contain">Contain (letterbox)</option>
+              <option value="cover">Cover (crop)</option>
+            </select>
+          </label>
+          <label>Background <input id="bg" type="color" value="#000000"></label>
+        </div>
+        <label>Resampling
+          <select id="resample">
+            <option value="smooth">Smooth (photos)</option>
+            <option value="nearest">Nearest (pixel art)</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Adjust</legend>
+        <label>Brightness <output id="brightnessV">0</output>
+          <input id="brightness" type="range" min="-100" max="100" value="0"></label>
+        <label>Contrast <output id="contrastV">0</output>
+          <input id="contrast" type="range" min="-100" max="100" value="0"></label>
+        <label>Saturation <output id="saturationV">0</output>
+          <input id="saturation" type="range" min="-100" max="100" value="0"></label>
+        <button id="resetAdj" class="small">Reset adjustments</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Dithering</legend>
+        <select id="dither">
+          <option value="none">None (nearest color)</option>
+          <option value="fs" selected>Floyd–Steinberg</option>
+          <option value="jjn">Jarvis–Judice–Ninke</option>
+          <option value="stucki">Stucki</option>
+          <option value="sierra3">Sierra 3</option>
+          <option value="sierra2">Sierra 2</option>
+          <option value="sierralite">Sierra Lite</option>
+          <option value="atkinson">Atkinson</option>
+          <option value="bayer">Ordered (Bayer 4×4)</option>
+        </select>
+        <label class="check"><input id="serpentine" type="checkbox" checked> Serpentine scan</label>
+        <label class="check"><input id="footer" type="checkbox"> Append info footer line</label>
+      </fieldset>
+    </section>
+
+    <section class="panel output">
+      <div class="preview-head">
+        <h2>Preview</h2>
+        <label>Zoom
+          <select id="zoom">
+            <option value="fit" selected>Fit</option>
+            <option value="1">1×</option>
+            <option value="2">2×</option>
+            <option value="3">3×</option>
+            <option value="4">4×</option>
+          </select>
+        </label>
+      </div>
+      <div id="previewWrap" class="preview-wrap">
+        <canvas id="preview" width="178" height="178"></canvas>
+        <p id="empty" class="empty">No image loaded</p>
+      </div>
+
+      <div class="out-head">
+        <h2>Converted string</h2>
+        <span id="stats" class="stats"></span>
+      </div>
+      <textarea id="out" readonly spellcheck="false" wrap="off"></textarea>
+      <div class="row btns">
+        <button id="copy" class="primary" disabled>Copy to clipboard</button>
+        <button id="download" disabled>Download .txt</button>
+        <span id="toast" class="toast"></span>
+      </div>
+    </section>
+  </main>
+
+  <script src="converter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
