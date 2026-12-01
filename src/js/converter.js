@@ -1,7 +1,7 @@
 // Core conversion: RGBA pixels -> 9-bit color (3 bits/channel) -> Space Engineers
 // Monospace private-use characters U+E100..U+E1FF.
 //   char = 0xE100 + (r3 << 6) + (g3 << 3) + b3
-(function (global) {
+(function (IMC) {
   'use strict';
 
   const STEP = 255 / 7;
@@ -40,7 +40,7 @@
   const q = (v) => Math.max(0, Math.min(7, Math.round(v / STEP)));
 
   /**
-   * Quantize an RGB(A) buffer in place-ish.
+   * Quantize an RGBA buffer to 9-bit color with optional dithering.
    * @param {Uint8ClampedArray} data RGBA, w*h*4
    * @returns {Uint16Array} 9-bit codes per pixel (r3<<6 | g3<<3 | b3)
    */
@@ -119,5 +119,5 @@
     return img;
   }
 
-  global.Converter = { quantize, codesToString, codesToImageData, LEVELS };
-})(window);
+  IMC.converter = { quantize, codesToString, codesToImageData, LEVELS };
+})((window.IMC = window.IMC || {}));
