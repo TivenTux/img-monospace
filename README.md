@@ -4,6 +4,8 @@ A browser-only tool, inspired by [Whip's Image Converter](https://github.com/Whi
 
 There's no build step and no server. Open `index.html` in a browser.
 
+![Screenshot: a photo converted for a Wide LCD Panel (356×178 characters)](src/demo/screenshot1.png)
+
 ## Usage
 
 1. Load an image: drag and drop it, click the drop zone, or paste it with Ctrl+V.
@@ -33,6 +35,7 @@ src/
   js/converter.js     9-bit quantization, dithering kernels, character encoding
   js/imaging.js       image loading, rotate/flip, framing/resampling, color adjustments
   js/app.js           UI wiring and render pipeline
+  demo/               screenshots for this README
 ```
 
 The scripts are plain `<script>` files, not ES modules, because browsers block modules on `file://` pages. Each script adds itself to the global `window.IMC` namespace. Load them in the order listed in `index.html`.
