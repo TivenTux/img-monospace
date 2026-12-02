@@ -1,6 +1,6 @@
 # Monospace Image Converter
 
-A browser-only tool, inspired by [Whip's Image Converter](https://github.com/Whiplash141/Whips-Image-Converter), that turns an image into text for Space Engineers LCDs.
+A browser-only tool, inspired by [Whip's Image Converter](https://github.com/Whiplash141/Whips-Image-Converter), that turns an image into [monospaced text](https://en.wikipedia.org/wiki/Monospaced_font) that can be used on Space Engineers LCDs.
 
 There's no build step and no server. Clone repo and open `index.html` in a browser.
 
