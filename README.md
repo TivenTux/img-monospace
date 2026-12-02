@@ -2,7 +2,7 @@
 
 A browser-only tool, inspired by [Whip's Image Converter](https://github.com/Whiplash141/Whips-Image-Converter), that turns an image into text for Space Engineers LCDs.
 
-There's no build step and no server. Open `index.html` in a browser.
+There's no build step and no server. Clone repo and open `index.html` in a browser.
 
 ![Screenshot: a photo converted for a Wide LCD Panel (356×178 characters)](src/demo/screenshot1.png)
 
